@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permitir lectura de usuarios para login (sin autenticar)
+    match /usuarios/{usuario} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Resto de colecciones requieren autenticación
+    match /cursos/{document} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /materias/{document} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /calificaciones/{document} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /avisos/{document} {
+      allow read, write: if request.auth != null;
+    }
+    
+    match /notificaciones/{document} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

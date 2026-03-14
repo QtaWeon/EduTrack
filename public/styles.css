@@ -1,0 +1,1905 @@
+/* VARIABLES PARA EL TEMA ESTUDIANTIL */
+:root {
+    --primary-green: #2E7D32;        /* Verde bosque más oscuro y profesional */
+    --light-green: #81C784;           /* Verde suave para acentos */
+    --dark-green: #1B5E20;            /* Verde muy oscuro para contrastes */
+    --accent-yellow: #FFB74D;          /* Amarillo/miel para acentos (como lápiz) */
+    --accent-blue: #42A5F5;            /* Azul para enlaces y detalles */
+    --accent-orange: #FF8A65;          /* Naranja para alertas (como resaltador) */
+    --glass-bg: rgba(30, 60, 40, 0.25); /* Verde translúcido para glass effect */
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px rgba(0, 30, 0, 0.3);
+    --text-primary: #ffffff;
+    --text-secondary: #E8F5E9;         /* Verde muy claro para texto secundario */
+    --danger-color: #EF5350;
+    --success-color: #66BB6A;
+    --warning-color: #FFA726;
+    --border-radius: 16px;              /* Bordes más redondeados, estilo moderno */
+    --transition-speed: 0.3s;
+    --sidebar-width: 280px;
+    --top-nav-height: 70px;
+    --notebook-paper-bg: rgba(255, 255, 255, 0.08);
+    --grid-line-color: rgba(255, 255, 255, 0.1);
+}
+
+/* RESET Y ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1B5E20 0%, #2E7D32 40%, #81C784 100%);
+    color: var(--text-primary);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* FONDO ESTUDIANTIL CON PATRÓN DE CUADERNO - SIN FOTO */
+.background-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        /* Patrón de cuaderno de matemáticas - líneas horizontales */
+        repeating-linear-gradient(
+            transparent,
+            transparent 29px,
+            rgba(255, 255, 255, 0.15) 29px,
+            rgba(255, 255, 255, 0.15) 30px
+        ),
+        /* Patrón de cuaderno - líneas verticales (margen) */
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 39px,
+            rgba(255, 200, 100, 0.1) 39px,
+            rgba(255, 200, 100, 0.1) 40px
+        ),
+        /* Textura de papel reciclado */
+        repeating-conic-gradient(
+            rgba(255, 255, 255, 0.02) 0deg 90deg,
+            rgba(255, 255, 255, 0.01) 90deg 180deg
+        ),
+        /* Degradado verde de fondo (SIN FOTO) */
+        linear-gradient(145deg, #1B5E20 0%, #2E7D32 50%, #81C784 100%);
+    filter: blur(4px) brightness(1.1);
+    z-index: -1;
+}
+
+/* LAYOUT PRINCIPAL */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* BARRA SUPERIOR - ESTILO PIZARRA */
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--top-nav-height);
+    background: rgba(25, 60, 30, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid var(--accent-yellow);
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 25px;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    transition: var(--transition-speed);
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 0 var(--dark-green);
+    letter-spacing: 1px;
+}
+
+.nav-brand i {
+    color: var(--accent-yellow);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* SIDEBAR - ESTILO PIZARRA VERDE */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: rgba(20, 50, 25, 0.95);
+    backdrop-filter: blur(20px);
+    border-right: 4px solid var(--accent-yellow);
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1100;
+    overflow-y: auto;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 20, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1099;
+    display: none;
+}
+
+.sidebar-header {
+    padding: 30px 25px;
+    border-bottom: 2px solid var(--accent-yellow);
+    position: relative;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-yellow), var(--primary-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 1.3rem;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.user-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 1px 1px 0 var(--dark-green);
+}
+
+.user-info span {
+    font-size: 0.85rem;
+    color: var(--light-green);
+    display: block;
+    margin-bottom: 3px;
+}
+
+.user-ci {
+    font-size: 0.8rem;
+    color: var(--accent-yellow);
+    font-family: monospace;
+    background: rgba(0,0,0,0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.sidebar-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition-speed);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.sidebar-menu {
+    padding: 25px 0;
+}
+
+.menu-section {
+    margin-bottom: 25px;
+}
+
+.menu-title {
+    padding: 0 25px 12px 25px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    border-bottom: 1px dashed var(--light-green);
+    margin-bottom: 10px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 25px;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: var(--transition-speed);
+    border-left: 4px solid transparent;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-left-color: var(--accent-yellow);
+    color: white;
+    padding-left: 30px;
+}
+
+.menu-item i {
+    width: 22px;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--accent-yellow);
+}
+
+.menu-item.logout {
+    color: #FFB74D;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 20px;
+}
+
+.menu-item.logout:hover {
+    background: rgba(255, 100, 100, 0.15);
+    border-left-color: var(--danger-color);
+    color: #FFB74D;
+}
+
+.menu-item.logout i {
+    color: var(--danger-color);
+}
+
+/* CONTENIDO PRINCIPAL */
+.main-content {
+    margin-top: 0;
+    padding: 30px 25px;
+    min-height: 100vh;
+}
+
+.main-content.with-navbar {
+    margin-top: var(--top-nav-height);
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* HEADERS - ESTILO TÍTULOS DE CUADERNO */
+.section-header {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 3px 3px 0 var(--dark-green);
+    letter-spacing: -0.5px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-yellow), transparent);
+    border-radius: 2px;
+}
+
+.section-header h2 i {
+    color: var(--accent-yellow);
+    filter: drop-shadow(2px 2px 0 var(--dark-green));
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-left: 50px;
+    font-style: italic;
+    position: relative;
+}
+
+.section-header p::before {
+    content: '✏️';
+    position: absolute;
+    left: -30px;
+    top: 0;
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+/* COMPONENTES AERO - ESTILO NOTAS ADHESIVAS */
+.aero-card {
+    background: rgba(30, 55, 35, 0.6);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    transition: var(--transition-speed);
+    box-shadow: 
+        0 15px 35px rgba(0, 30, 0, 0.4),
+        inset 0 2px 5px rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.aero-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(90deg, var(--accent-yellow), var(--light-green), var(--primary-green));
+    opacity: 0.8;
+}
+
+.aero-card:hover {
+    background: rgba(35, 65, 40, 0.7);
+    box-shadow: 
+        0 20px 45px rgba(0, 40, 0, 0.5),
+        inset 0 2px 8px rgba(255, 255, 255, 0.4);
+    transform: translateY(-4px);
+}
+
+.aero-glass {
+    background: rgba(25, 50, 30, 0.7);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.icon-rounded {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--accent-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px auto;
+    font-size: 2rem;
+    color: var(--dark-green);
+    border: 4px solid white;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+.text-container {
+    margin-bottom: 20px;
+}
+
+.text-container h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 4px 4px 0 var(--dark-green);
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.text-container h2, .text-container h3, .text-container h4 {
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 0 var(--dark-green);
+}
+
+.text-container p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+/* DASHBOARD - ESTILO TABLERO DE NOTAS */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.dashboard-grid .aero-card {
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.stat-number {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: var(--accent-yellow);
+    display: block;
+    margin: 10px 0 8px;
+    text-shadow: 3px 3px 0 var(--dark-green);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+/* BOTONES - ESTILO LÁPICES DE COLORES */
+.aero-button {
+    background: var(--accent-yellow);
+    border: none;
+    border-radius: 40px;
+    color: var(--dark-green);
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-speed);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+    box-shadow: 0 5px 0 #B26A00, 0 8px 15px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #B26A00;
+    letter-spacing: 0.5px;
+}
+
+.aero-button:hover {
+    background: #FFA726;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #B26A00, 0 12px 20px rgba(0,0,0,0.3);
+}
+
+.aero-button:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 #B26A00, 0 5px 12px rgba(0,0,0,0.3);
+}
+
+.aero-button i {
+    font-size: 1.2rem;
+    color: var(--dark-green);
+}
+
+.aero-button.secondary {
+    background: var(--primary-green);
+    color: white;
+    box-shadow: 0 5px 0 #1B5E20, 0 8px 15px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #1B5E20;
+}
+
+.aero-button.secondary:hover {
+    background: #2E7D32;
+}
+
+.aero-button.secondary i {
+    color: white;
+}
+
+.aero-button:disabled {
+    opacity: 0.6;
+    transform: none;
+    box-shadow: 0 5px 0 #B26A00;
+}
+
+/* FORMULARIOS - ESTILO HOJAS DE EXAMEN */
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    text-shadow: 1px 1px 0 var(--dark-green);
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.form-group label::before {
+    content: '📝';
+    margin-right: 8px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.aero-input {
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid var(--dark-green);
+    border-radius: 30px;
+    padding: 14px 20px;
+    color: #1B5E20;
+    font-size: 15px;
+    width: 100%;
+    transition: var(--transition-speed);
+    font-weight: 500;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.aero-input:focus {
+    outline: none;
+    border-color: var(--accent-yellow);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(255, 183, 77, 0.3), inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.aero-input::placeholder {
+    color: #9E9E9E;
+    font-style: italic;
+}
+
+/* SELECTS ESPECIALES */
+select.aero-input {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #1B5E20;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231B5E20'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-size: 20px;
+}
+
+select.aero-input option {
+    background: white;
+    color: #1B5E20;
+    padding: 12px;
+}
+
+/* CURSOS - ESTILO CARPETAS ESCOLARES */
+.cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.curso-card {
+    background: rgba(35, 70, 40, 0.7);
+    border: 3px solid var(--accent-yellow);
+    border-radius: 20px 20px 20px 20px;
+    padding: 0;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.curso-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: repeating-linear-gradient(45deg, var(--accent-yellow), var(--accent-yellow) 10px, #FFA726 10px, #FFA726 20px);
+    opacity: 0.8;
+}
+
+.curso-card > *:not(.curso-header) {
+    padding: 20px;
+    padding-top: 25px;
+}
+
+.curso-header {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 25px 20px 15px 20px;
+    border-bottom: 2px solid var(--accent-yellow);
+}
+
+.curso-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: white;
+    text-shadow: 2px 2px 0 var(--dark-green);
+}
+
+.curso-grado {
+    background: var(--accent-yellow);
+    color: var(--dark-green);
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.curso-stats {
+    display: flex;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 15px;
+    border-radius: 40px;
+    margin: 15px 0;
+}
+
+.curso-stats i {
+    color: var(--accent-yellow);
+    margin-right: 8px;
+}
+
+.curso-codigo {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px 15px;
+    border-radius: 40px;
+    border: 2px dashed var(--accent-yellow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.codigo-highlight {
+    font-family: 'Courier New', monospace;
+    font-size: 1.3rem;
+    color: var(--accent-yellow);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.copy-codigo-btn {
+    background: var(--accent-yellow);
+    border: none;
+    color: var(--dark-green);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+.copy-codigo-btn:hover {
+    transform: scale(1.1);
+    background: white;
+}
+
+/* TABLA DE NOTAS - ESTILO HOJA DE CALIFICACIONES */
+.notas-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    color: white;
+}
+
+.notas-table th {
+    background: var(--dark-green);
+    color: white;
+    padding: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    border-radius: 40px 40px 0 0;
+}
+
+.notas-table td {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 20px;
+    border-left: 4px solid var(--accent-yellow);
+}
+
+.notas-table tr:hover td {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nota-input {
+    background: white;
+    border: 2px solid var(--dark-green);
+    border-radius: 20px;
+    padding: 10px;
+    width: 90px;
+    color: var(--dark-green);
+    font-weight: 700;
+    text-align: center;
+}
+
+.nota-estado {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 30px;
+    background: var(--dark-green);
+    color: white;
+    display: inline-block;
+}
+
+/* AVISOS - ESTILO TABLÓN ESCOLAR */
+.avisos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.aviso-card {
+    background: rgba(255, 243, 176, 0.2);
+    border-left: 10px solid var(--accent-yellow);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.aviso-card::after {
+    content: '📌';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 2rem;
+    transform: rotate(-15deg);
+}
+
+.aviso-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.aviso-header h4 {
+    font-size: 1.3rem;
+    color: white;
+    text-shadow: 2px 2px 0 var(--dark-green);
+    margin: 0;
+}
+
+.aviso-tipo {
+    padding: 5px 15px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--dark-green);
+    color: white;
+}
+
+.tipo-general { background: var(--primary-green); }
+.tipo-tarea { background: var(--accent-blue); }
+.tipo-examen { background: var(--accent-orange); }
+.tipo-recordatorio { background: var(--warning-color); color: var(--dark-green); }
+
+/* NOTIFICACIONES - CAMPANITA ESCOLAR */
+.notifications-container {
+    position: relative;
+}
+
+.notifications-toggle {
+    background: var(--accent-yellow);
+    border: 3px solid white;
+    color: var(--dark-green);
+    font-size: 1.3rem;
+    padding: 10px 15px;
+    border-radius: 40px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.notifications-toggle:hover {
+    background: white;
+    color: var(--dark-green);
+    transform: scale(1.05);
+}
+
+.notifications-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger-color);
+    color: white;
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+    border: 2px solid white;
+}
+
+.notifications-panel {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 380px;
+    max-height: 500px;
+    overflow-y: auto;
+    background: white;
+    border: 4px solid var(--dark-green);
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    z-index: 1200;
+}
+
+.notifications-header {
+    background: var(--dark-green);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notifications-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.mark-all-read {
+    background: var(--accent-yellow);
+    border: none;
+    color: var(--dark-green);
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.notifications-list {
+    padding: 15px;
+}
+
+.notification-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    background: #f5f5f5;
+    border-left: 6px solid transparent;
+}
+
+.notification-item.unread {
+    background: #E8F5E9;
+    border-left-color: var(--primary-green);
+}
+
+.notification-item.unread .notification-icon {
+    background: var(--primary-green);
+    color: white;
+}
+
+.notification-item.read {
+    opacity: 0.7;
+}
+
+.notification-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--light-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-green);
+    font-size: 1.2rem;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h4 {
+    margin: 0 0 5px 0;
+    color: #1B5E20;
+    font-size: 1rem;
+}
+
+.notification-content p {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.notification-time {
+    font-size: 0.7rem;
+    color: #666;
+}
+
+/* MODALES */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 30, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1300;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    max-width: 550px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: white;
+    border: 6px solid var(--dark-green);
+    border-radius: 30px;
+    padding: 35px;
+}
+
+.modal-content .text-container h3 {
+    color: var(--dark-green);
+    text-shadow: none;
+    font-size: 1.8rem;
+}
+
+.modal-content .text-container p {
+    color: #333;
+}
+
+@keyframes modalPop {
+    from { 
+        opacity: 0; 
+        transform: scale(0.6) rotate(-2deg); 
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1) rotate(0); 
+    }
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--dark-green);
+    transition: var(--transition-speed);
+    background: none;
+    border: none;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close:hover {
+    background: #f0f0f0;
+    transform: rotate(90deg);
+}
+
+/* POPUPS */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 20, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1400;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-container {
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: popupSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: white;
+    border: 5px solid var(--dark-green);
+    border-radius: 40px;
+    padding: 30px;
+}
+
+.popup-header {
+    margin-bottom: 20px;
+}
+
+.popup-header i {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.popup-success .popup-header i { color: var(--success-color); }
+.popup-error .popup-header i { color: var(--danger-color); }
+.popup-warning .popup-header i { color: var(--warning-color); }
+.popup-info .popup-header i { color: var(--primary-green); }
+
+.popup-header h3 {
+    font-size: 1.8rem;
+    color: var(--dark-green);
+    margin-bottom: 8px;
+}
+
+.popup-body p {
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.popup-footer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* RENDIMIENTO - BARRAS DE PROGRESO */
+.curso-performance {
+    margin-bottom: 25px;
+}
+
+.performance-bar-container {
+    background: rgba(255, 255, 255, 0.2);
+    height: 35px;
+    border-radius: 30px;
+    position: relative;
+    margin-top: 10px;
+    border: 2px solid var(--dark-green);
+    overflow: hidden;
+}
+
+.performance-bar {
+    background: linear-gradient(90deg, var(--accent-yellow), var(--primary-green));
+    height: 100%;
+    border-radius: 30px;
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.5);
+}
+
+.performance-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 0 var(--dark-green);
+    z-index: 2;
+}
+
+/* LOADING STATES */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 50, 25, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-spinner {
+    text-align: center;
+    color: white;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    border-top: 6px solid var(--accent-yellow);
+    border-right: 6px solid var(--light-green);
+    border-radius: 50%;
+    animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-placeholder i {
+    font-size: 3rem;
+    color: var(--accent-yellow);
+    filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.3));
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .main-content {
+        padding: 20px 15px;
+    }
+    
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .section-header p {
+        margin-left: 0;
+    }
+    
+    .section-header p::before {
+        display: none;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cursos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .notifications-panel {
+        width: 300px;
+        right: -20px;
+    }
+    
+    .nav-brand span {
+        display: none;
+    }
+    
+    .nav-brand i {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 15px 10px;
+    }
+    
+    .aero-card {
+        padding: 20px 15px;
+    }
+    
+    .section-header h2 {
+        font-size: 1.5rem;
+        display: block;
+    }
+    
+    .section-header h2 i {
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    .curso-actions {
+        flex-direction: column;
+    }
+    
+    .notas-table {
+        font-size: 0.85rem;
+    }
+    
+    .notas-table td, .notas-table th {
+        padding: 10px 5px;
+    }
+    
+    .notifications-panel {
+        width: 280px;
+        right: -40px;
+    }
+}
+
+/* UTILIDADES ESCOLARES */
+.school-badge {
+    background: var(--accent-yellow);
+    color: var(--dark-green);
+    padding: 5px 15px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* PATRÓN DE FONDO DE PIZARRA */
+.pizarra-pattern {
+    background-image: 
+        radial-gradient(circle at 25px 25px, rgba(255,255,255,0.05) 1px, transparent 1px),
+        radial-gradient(circle at 75px 75px, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* EFECTO TIZA EN TEXTOS */
+.chalk-text {
+    text-shadow: 
+        2px 2px 0 var(--dark-green),
+        4px 4px 0 rgba(0,0,0,0.3);
+    background: linear-gradient(to right, #fff 20%, #f0f0f0 40%, #fff 60%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: chalkShine 3s infinite;
+}
+
+@keyframes chalkShine {
+    0% { background-position: -100px; }
+    40%, 100% { background-position: 300px; }
+}
+
+/* ============================================
+   ESTILOS PARA ADMIN Y USUARIOS (ACTUALIZADO - 3 ROLES)
+   ============================================ */
+
+/* Grid de usuarios para admin */
+.usuarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Tarjeta de usuario */
+.usuario-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: var(--transition-speed);
+}
+
+.usuario-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.usuario-header {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.usuario-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-yellow), var(--primary-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--dark-green);
+    border: 3px solid white;
+}
+
+.usuario-info {
+    flex: 1;
+}
+
+.usuario-info h4 {
+    margin: 0 0 8px 0;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.usuario-info p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.usuario-info p i {
+    width: 20px;
+    color: var(--accent-yellow);
+    margin-right: 5px;
+}
+
+/* Badges para roles (actualizado - 3 roles) */
+.rol-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.rol-admin { 
+    background: #ff4444; 
+    color: white; 
+}
+
+.rol-profesor { 
+    background: #00C851; 
+    color: white; 
+}
+
+.rol-usuario { 
+    background: #33b5e5; 
+    color: white; 
+}
+
+/* Acciones de usuario en admin */
+.usuario-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 15px;
+}
+
+.usuario-actions button {
+    flex: 1;
+    min-width: 100px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    border-radius: 30px;
+}
+
+/* Botones de peligro y éxito */
+.aero-button.danger {
+    background: var(--danger-color);
+    box-shadow: 0 4px 0 #b71c1c;
+    border-bottom: 2px solid #b71c1c;
+    color: white;
+}
+
+.aero-button.danger:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #b71c1c;
+}
+
+.aero-button.success {
+    background: var(--success-color);
+    box-shadow: 0 4px 0 #1b5e20;
+    border-bottom: 2px solid #1b5e20;
+    color: white;
+}
+
+.aero-button.success:hover {
+    background: #51cf66;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #1b5e20;
+}
+
+/* Estados de texto */
+.text-success { 
+    color: var(--success-color); 
+    font-weight: 600;
+}
+
+.text-danger { 
+    color: var(--danger-color); 
+    font-weight: 600;
+}
+
+/* Badges para estado de profesores */
+.badge-warning {
+    background: var(--warning-color);
+    color: #1B5E20;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.badge-success {
+    background: var(--success-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+/* Estilos para selects múltiples en modales */
+select[multiple] {
+    min-height: 120px;
+    background: white;
+    color: var(--dark-green);
+    padding: 10px;
+}
+
+select[multiple] option {
+    padding: 8px 12px;
+    margin: 2px 0;
+    border-radius: 8px;
+}
+
+select[multiple] option:checked {
+    background: var(--primary-green);
+    color: white;
+}
+
+/* Ajustes para los modales de admin */
+#edit-user-modal .form-group,
+#admin-create-modal .form-group {
+    margin-bottom: 15px;
+}
+
+#edit-user-modal label,
+#admin-create-modal label {
+    color: var(--dark-green);
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+#edit-user-modal .aero-input,
+#admin-create-modal .aero-input {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--dark-green);
+    border: 2px solid var(--dark-green);
+}
+
+/* Contenedor de cursos para usuario */
+#cursos-usuario-container {
+    min-height: 200px;
+}
+
+/* Ajustes en dashboard de admin para 3 roles */
+#admin-total-admins,
+#admin-total-profesores,
+#admin-total-usuarios,
+#admin-total-cursos {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+}
+
+/* Responsive para los nuevos elementos */
+@media (max-width: 768px) {
+    .usuarios-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .usuario-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .usuario-actions {
+        flex-direction: column;
+    }
+    
+    .usuario-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .usuario-card {
+        padding: 15px;
+    }
+    
+    .rol-badge {
+        display: block;
+        margin-top: 5px;
+        text-align: center;
+    }
+}
+/* ============================================
+   ESTILOS ADICIONALES PARA LAS NUEVAS SECCIONES DE COLCIEF
+   ============================================ */
+
+/* Estilos para las tarjetas de materias en profesor/estudiante */
+.materias-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.materia-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: var(--transition-speed);
+}
+
+.materia-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.materia-item h4 {
+    color: var(--accent-yellow);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+/* Estilos para las divisiones y evaluaciones */
+.division-card, .evaluacion-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--accent-yellow);
+}
+
+.division-card strong {
+    color: var(--accent-yellow);
+    font-size: 1.1rem;
+}
+
+.evaluacion-card {
+    border-left-color: var(--accent-blue);
+    margin-left: 20px;
+}
+
+/* Estilos para la tabla de asistencia */
+.asistencia-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.asistencia-table th {
+    background: var(--dark-green);
+    color: white;
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0;
+}
+
+.asistencia-table td {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.asistencia-select {
+    background: white;
+    border: 2px solid var(--dark-green);
+    border-radius: 20px;
+    padding: 8px 15px;
+    color: var(--dark-green);
+    font-weight: 500;
+    width: 120px;
+}
+
+/* Estilos para el horario */
+.horario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.horario-dia-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+}
+
+.horario-dia-card h4 {
+    color: var(--accent-yellow);
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 10px;
+}
+
+.horario-clase {
+    padding: 10px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.horario-clase .materia {
+    font-weight: 600;
+    color: white;
+}
+
+.horario-clase .hora {
+    color: var(--light-green);
+    font-size: 0.8rem;
+}
+
+/* Estilos para el boletín de calificaciones */
+.boletin-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.boletin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--accent-yellow);
+}
+
+.boletin-periodo {
+    background: var(--accent-yellow);
+    color: var(--dark-green);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.boletin-materia {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.boletin-materia .nombre {
+    font-weight: 500;
+}
+
+.boletin-materia .nota {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+}
+
+.boletin-materia .estado {
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.estado-aprobado {
+    background: var(--success-color);
+    color: white;
+}
+
+.estado-reprobado {
+    background: var(--danger-color);
+    color: white;
+}
+
+.boletin-promedio {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.boletin-promedio .promedio {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent-yellow);
+}
+
+/* Estilos para la ficha del observador */
+.observaciones-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.observaciones-timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent-yellow);
+}
+
+.observacion-item {
+    position: relative;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+.observacion-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-yellow);
+    border: 2px solid white;
+}
+
+.observacion-fecha {
+    color: var(--light-green);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.observacion-tipo {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.tipo-positiva {
+    background: var(--success-color);
+    color: white;
+}
+
+.tipo-negativa {
+    background: var(--danger-color);
+    color: white;
+}
+
+.tipo-llamado {
+    background: var(--warning-color);
+    color: var(--dark-green);
+}
+
+.tipo-citacion {
+    background: var(--accent-blue);
+    color: white;
+}
+
+/* Estilos para selects múltiples en modales */
+select[multiple] {
+    min-height: 120px;
+    background: white;
+    color: var(--dark-green);
+    padding: 10px;
+}
+
+select[multiple] option {
+    padding: 8px 12px;
+    margin: 2px 0;
+    border-radius: 8px;
+}
+
+select[multiple] option:checked {
+    background: var(--primary-green);
+    color: white;
+}
+
+/* Estilos para los campos específicos de cada rol */
+.rol-specific-fields {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rol-specific-fields h4 {
+    color: var(--accent-yellow);
+    margin-bottom: 15px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Mejoras responsive para las nuevas secciones */
+@media (max-width: 768px) {
+    .materias-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .horario-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .boletin-materia {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .observaciones-timeline {
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .division-card, .evaluacion-card {
+        margin-left: 0 !important;
+    }
+    
+    .asistencia-select {
+        width: 100%;
+    }
+}
