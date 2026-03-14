@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Sistema de Gestión Escolar</title>
+    <meta name="description" content="Plataforma educativa para seguimiento de calificaciones">
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body>
+    <div class="background-blur"></div>
+    
+    <!-- Loading Global -->
+    <div id="global-loading" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p id="loading-message">Cargando tu cuaderno...</p>
+        </div>
+    </div>
+
+    <!-- Barra Superior - Estilo Pizarra -->
+    <nav id="top-navbar" class="top-navbar aero-glass" style="display: none;">
+        <div class="nav-container">
+            <button id="menu-toggle" class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduTrack</span>
+            </div>
+            <!-- Campanita de notificaciones - Estilo timbre escolar -->
+            <div class="notifications-container">
+                <button id="notifications-toggle" class="notifications-toggle">
+                    <i class="fas fa-bell"></i>
+                    <span id="notifications-badge" class="notifications-badge" style="display: none;">0</span>
+                </button>
+                <div id="notifications-panel" class="notifications-panel" style="display: none;">
+                    <div class="notifications-header">
+                        <h4><i class="fas fa-bell"></i> Notificaciones</h4>
+                        <button id="mark-all-read" class="mark-all-read">✓ Marcar todas</button>
+                    </div>
+                    <div id="notifications-list" class="notifications-list">
+                        <!-- Las notificaciones se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú Lateral - Estilo Cuaderno Espiral -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <div id="sidebar-user-avatar" class="user-avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="user-info">
+                    <h3 id="sidebar-user-name">Usuario</h3>
+                    <span id="sidebar-user-email">usuario@colegio.edu</span>
+                    <span id="sidebar-user-ci" class="user-ci">Cédula: </span>
+                    <span id="sidebar-user-role-badge" class="rol-badge" style="margin-top: 5px; display: inline-block;"></span>
+                </div>
+            </div>
+            <button id="sidebar-close" class="sidebar-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Menú Admin -->
+        <nav id="admin-menu" class="sidebar-menu" style="display: none;">
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-crown"></i> Administración</h4>
+                <a href="#" class="menu-item" data-section="admin-usuarios">
+                    <i class="fas fa-users-cog"></i>
+                    <span>Gestión de Usuarios</span>
+                </a>
+                <a href="#" class="menu-item" data-section="admin-grados">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Grados y Secciones</span>
+                </a>
+                <a href="#" class="menu-item" data-section="admin-materias-base">
+                    <i class="fas fa-book"></i>
+                    <span>Materias Base</span>
+                </a>
+                <a href="#" class="menu-item" data-section="admin-periodos">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Períodos Académicos</span>
+                </a>
+                <a href="#" class="menu-item" data-section="admin-horarios">
+                    <i class="fas fa-clock"></i>
+                    <span>Gestión de Horarios</span>
+                </a>
+                <a href="#" class="menu-item" data-section="admin-observador">
+                    <i class="fas fa-eye"></i>
+                    <span>Ficha Observador</span>
+                </a>
+                <a href="#" class="menu-item" data-section="admin-reportes">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Reportes Globales</span>
+                </a>
+            </div>
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-user-cog"></i> Cuenta</h4>
+                <a href="#" id="logout-sidebar-admin" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Menú Profesor - Estilo Pizarra -->
+        <nav id="profesor-menu" class="sidebar-menu" style="display: none;">
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-chalkboard-teacher"></i> Gestión Académica</h4>
+                <a href="#" class="menu-item" data-section="profesor-mis-cursos">
+                    <i class="fas fa-chalkboard"></i>
+                    <span>Mis Cursos</span>
+                </a>
+                <a href="#" class="menu-item" data-section="profesor-mis-materias">
+                    <i class="fas fa-book-open"></i>
+                    <span>Mis Materias</span>
+                </a>
+                <a href="#" class="menu-item" data-section="profesor-gestionar-evaluaciones">
+                    <i class="fas fa-tasks"></i>
+                    <span>Gestionar Evaluaciones</span>
+                </a>
+                <a href="#" class="menu-item" data-section="profesor-registrar-notas">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Registrar Notas</span>
+                </a>
+                <a href="#" class="menu-item" data-section="profesor-asistencia">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Planilla de Asistencia</span>
+                </a>
+                 <a href="#" class="menu-item" data-section="profesor-avisos">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Publicar Avisos</span>
+                </a>
+            </div>
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-chart-line"></i> Evaluaciones</h4>
+                <a href="#" class="menu-item" data-section="profesor-consolidados">
+                    <i class="fas fa-table"></i>
+                    <span>Consolidados</span>
+                </a>
+                <a href="#" class="menu-item" data-section="profesor-boletines">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Generar Boletines</span>
+                </a>
+            </div>
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-user-cog"></i> Cuenta</h4>
+                <a href="#" class="menu-item" data-section="perfil">
+                    <i class="fas fa-id-card"></i>
+                    <span>Mi Perfil</span>
+                </a>
+                <a href="#" id="logout-sidebar-profesor" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Menú Estudiante -->
+        <nav id="usuario-menu" class="sidebar-menu" style="display: none;">
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-school"></i> Mis Estudios</h4>
+                <a href="#" class="menu-item" data-section="estudiante-mis-cursos">
+                    <i class="fas fa-backpack"></i>
+                    <span>Mis Cursos</span>
+                </a>
+                <a href="#" class="menu-item" data-section="estudiante-mis-materias">
+                    <i class="fas fa-book"></i>
+                    <span>Mis Materias</span>
+                </a>
+                <a href="#" class="menu-item" data-section="estudiante-calificaciones">
+                    <i class="fas fa-star"></i>
+                    <span>Mis Calificaciones</span>
+                </a>
+                <a href="#" class="menu-item" data-section="estudiante-avisos">
+                    <i class="fas fa-bell"></i>
+                    <span>Avisos</span>
+                </a>
+                <a href="#" class="menu-item" data-section="estudiante-horario">
+                    <i class="fas fa-clock"></i>
+                    <span>Mi Horario</span>
+                </a>
+                <a href="#" class="menu-item" data-section="estudiante-asistencia">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Mi Asistencia</span>
+                </a>
+            </div>
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-chart-pie"></i> Rendimiento</h4>
+                <a href="#" class="menu-item" data-section="estudiante-boletin">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Mi Boletín</span>
+                </a>
+                <a href="#" class="menu-item" data-section="estudiante-progreso">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Mi Progreso</span>
+                </a>
+            </div>
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-id-card"></i> Cuenta</h4>
+                <a href="#" class="menu-item" data-section="mi-perfil">
+                    <i class="fas fa-user"></i>
+                    <span>Mi Perfil</span>
+                </a>
+                <a href="#" id="logout-sidebar-usuario" class="menu-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Overlay para cerrar menú -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Contenido Principal -->
+    <main class="main-content" id="main-content">
+        <div class="container">
+            <!-- Sistema de Autenticación - Estilo Hoja de Examen -->
+            <div id="auth-container" class="aero-card">
+                <div class="icon-rounded">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                
+                <div class="text-container">
+                    <h1>📚 EduTrack</h1>
+                    <p>Sistema de Gestión Escolar</p>
+                </div>
+                
+                <div id="login-section">
+                    <div class="form-group">
+                        <label>Ingresa tu cédula</label>
+                        <input type="text" id="login-ci" placeholder="Cédula de Identidad (sin puntos)" class="aero-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="login-password" placeholder="Contraseña" class="aero-input" required>
+                    </div>
+                    
+                    <button id="login-btn" class="aero-button">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span class="btn-text">Iniciar Sesión</span>
+                    </button>
+                    <button id="signup-btn" class="aero-button secondary" style="display: none;">
+                        <i class="fas fa-user-plus"></i>
+                        <span class="btn-text">Registrarse</span>
+                    </button>
+                </div>
+                
+                <!-- REGISTER SECTION - OCULTA PARA ESTUDIANTES, SOLO ADMIN CREA -->
+                <div id="register-section" style="display: none;">
+                    </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- PANELES DE USUARIO (Toda la lógica nueva va aquí) -->
+            <!-- ============================================ -->
+
+            <!-- Panel de Admin -->
+            <div id="admin-panel" class="panel" style="display: none;">
+                <!-- Sección Gestión de Usuarios -->
+                <section id="admin-usuarios-section" class="section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-crown"></i> Panel de Administración</h2>
+                        <p>Gestión completa del sistema</p>
+                    </div>
+                    
+                    <!-- Estadísticas -->
+                    <div class="dashboard-grid">
+                        <div class="aero-card"><i class="fas fa-crown" style="font-size: 2rem; color: var(--accent-yellow); margin-bottom: 10px;"></i><h3>Admins</h3><div class="stat-number" id="admin-total-admins">0</div></div>
+                        <div class="aero-card"><i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: var(--accent-yellow); margin-bottom: 10px;"></i><h3>Profesores</h3><div class="stat-number" id="admin-total-profesores">0</div></div>
+                        <div class="aero-card"><i class="fas fa-user-graduate" style="font-size: 2rem; color: var(--accent-yellow); margin-bottom: 10px;"></i><h3>Estudiantes</h3><div class="stat-number" id="admin-total-estudiantes">0</div></div>
+                    </div>
+                    
+                    <!-- Botón crear usuario -->
+                    <div class="aero-card">
+                        <button id="admin-create-user-btn" class="aero-button">
+                            <i class="fas fa-user-plus"></i> Crear Nuevo Usuario
+                        </button>
+                    </div>
+                    
+                    <!-- Lista de usuarios -->
+                    <div class="aero-card">
+                        <h3>Usuarios del Sistema</h3>
+                        <div id="admin-usuarios-container" class="usuarios-grid"></div>
+                    </div>
+                </section>
+
+                <!-- Sección Gestión de Grados -->
+                <section id="admin-grados-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-layer-group"></i> Grados y Secciones</h2><p>Administra los grados académicos</p></div>
+                    <div class="aero-card">
+                        <form id="crear-grado-form">
+                            <h3>Crear Nuevo Grado</h3>
+                            <div class="form-group"><label>Nombre del Grado</label><input type="text" id="grado-nombre" placeholder="Ej: 5to Grado, 6to Grado" class="aero-input" required></div>
+                            <button type="submit" class="aero-button"><i class="fas fa-save"></i> Guardar Grado</button>
+                        </form>
+                    </div>
+                    <div class="aero-card">
+                        <h3>Lista de Grados</h3>
+                        <div id="grados-lista-container"></div>
+                    </div>
+                </section>
+
+                <!-- Sección Gestión de Materias Base -->
+                <section id="admin-materias-base-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-book"></i> Materias Base</h2><p>Administra las materias del plan de estudios</p></div>
+                    <div class="aero-card">
+                        <form id="crear-materia-base-form">
+                            <h3>Crear Nueva Materia</h3>
+                            <div class="form-group"><label>Nombre de la Materia</label><input type="text" id="materia-base-nombre" placeholder="Ej: Matemáticas, Lengua" class="aero-input" required></div>
+                            <div class="form-group"><label>Descripción / Contenido</label><textarea id="materia-base-contenido" placeholder="Descripción general de la materia" class="aero-input" rows="3"></textarea></div>
+                            <button type="submit" class="aero-button"><i class="fas fa-save"></i> Guardar Materia</button>
+                        </form>
+                    </div>
+                    <div class="aero-card">
+                        <h3>Lista de Materias Base</h3>
+                        <div id="materias-base-lista-container"></div>
+                    </div>
+                </section>
+
+                <!-- Sección Gestión de Períodos -->
+                <section id="admin-periodos-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-calendar-alt"></i> Períodos Académicos</h2><p>Define los períodos y sus fechas límite</p></div>
+                    <div class="aero-card">
+                        <form id="crear-periodo-form">
+                            <h3>Crear Nuevo Período</h3>
+                            <div class="form-group"><label>Número de Período</label><input type="number" id="periodo-numero" placeholder="Ej: 1, 2, 3, 4" class="aero-input" required min="1" max="6"></div>
+                            <div class="form-group"><label>Año</label><input type="number" id="periodo-year" class="aero-input" value="2024" required></div>
+                            <div class="form-group"><label>Fecha Límite de Notas</label><input type="date" id="periodo-deadline" class="aero-input" required></div>
+                            <div class="form-group"><label>Hora Límite de Notas</label><input type="time" id="periodo-limit-time" class="aero-input" value="23:59" required></div>
+                            <button type="submit" class="aero-button"><i class="fas fa-save"></i> Guardar Período</button>
+                        </form>
+                    </div>
+                    <div class="aero-card">
+                        <h3>Lista de Períodos</h3>
+                        <div id="periodos-lista-container"></div>
+                    </div>
+                </section>
+
+                <!-- Sección Gestión de Horarios -->
+                <section id="admin-horarios-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-clock"></i> Gestión de Horarios</h2><p>Asigna horarios a las materias por grado</p></div>
+                    
+                    <!-- Botón para asignar materia a grado (NUEVO) -->
+                    <div class="aero-card">
+                        <button id="open-assign-subject-modal" class="aero-button">
+                            <i class="fas fa-plus-circle"></i> Asignar Nueva Materia a Grado
+                        </button>
+                        <p class="text-secondary" style="margin-top: 10px; font-size: 0.9rem;">
+                            <i class="fas fa-info-circle"></i> Primero asigna materias a grados, luego podrás crear horarios.
+                        </p>
+                    </div>
+                    
+                    <div class="aero-card">
+                        <form id="crear-horario-form">
+                            <h3>Asignar Horario</h3>
+                            <div class="form-group">
+                                <label>Seleccionar Grado</label>
+                                <select id="horario-grado" class="aero-input" required>
+                                    <option value="">Cargando grados...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Seleccionar Materia (por Grado)</label>
+                                <select id="horario-subject-tc" class="aero-input" required>
+                                    <option value="">Primero selecciona un grado</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Día de la Semana</label>
+                                <select id="horario-dia" class="aero-input" required>
+                                    <option value="Lunes">Lunes</option>
+                                    <option value="Martes">Martes</option>
+                                    <option value="Miércoles">Miércoles</option>
+                                    <option value="Jueves">Jueves</option>
+                                    <option value="Viernes">Viernes</option>
+                                </select>
+                            </div>
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="form-group">
+                                    <label>Hora de Inicio</label>
+                                    <input type="time" id="horario-start" class="aero-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Hora de Fin</label>
+                                    <input type="time" id="horario-end" class="aero-input" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="aero-button"><i class="fas fa-save"></i> Guardar Horario</button>
+                        </form>
+                    </div>
+                    <div class="aero-card">
+                        <h3>Horarios Asignados</h3>
+                        <div id="horarios-lista-container"></div>
+                    </div>
+                </section>
+
+                <!-- Sección Ficha Observador -->
+                <section id="admin-observador-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-eye"></i> Ficha del Observador</h2><p>Registra observaciones de comportamiento</p></div>
+                    <div class="aero-card">
+                        <form id="crear-observacion-form">
+                            <h3>Nueva Observación</h3>
+                            <div class="form-group">
+                                <label>Seleccionar Estudiante</label>
+                                <select id="observacion-estudiante" class="aero-input" required>
+                                    <option value="">Cargando estudiantes...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tipo de Observación</label>
+                                <select id="observacion-tipo" class="aero-input">
+                                    <option value="Positiva">Positiva</option>
+                                    <option value="Negativa">Negativa</option>
+                                    <option value="Llamado de Atención">Llamado de Atención</option>
+                                    <option value="Citación a Acudiente">Citación a Acudiente</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción</label>
+                                <textarea id="observacion-descripcion" placeholder="Detalle de la observación..." class="aero-input" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="aero-button"><i class="fas fa-save"></i> Registrar Observación</button>
+                        </form>
+                    </div>
+                    <div class="aero-card">
+                        <h3>Historial de Observaciones</h3>
+                        <div id="observaciones-lista-container"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Panel de Profesor -->
+            <div id="profesor-panel" class="panel" style="display: none;">
+                <!-- Sección Mis Cursos (Profesor) -->
+                <section id="profesor-mis-cursos-section" class="section active">
+                    <div class="section-header"><h2><i class="fas fa-chalkboard-teacher"></i> Mis Cursos (Grados)</h2><p>Los grados en los que enseñas</p></div>
+                    <div id="profesor-cursos-container" class="cursos-grid"></div>
+                </section>
+
+                <!-- Sección Mis Materias (subject_tc) -->
+                <section id="profesor-mis-materias-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-book-open"></i> Mis Materias</h2><p>Las materias que dictas</p></div>
+                    <div id="profesor-materias-container" class="materias-list"></div>
+                </section>
+
+                <!-- Sección Gestionar Evaluaciones (Divisiones y Scores) -->
+                <section id="profesor-gestionar-evaluaciones-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-tasks"></i> Gestionar Evaluaciones</h2><p>Define las divisiones (porcentajes) y las evaluaciones de tus materias</p></div>
+                    
+                    <!-- Selector de Materia -->
+                    <div class="aero-card">
+                        <div class="form-group">
+                            <label>Seleccionar Materia (Grado)</label>
+                            <select id="select-materia-evaluaciones" class="aero-input">
+                                <option value="">Cargando tus materias...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sección para Divisiones -->
+                    <div class="aero-card" id="divisiones-card" style="display: none;">
+                        <h3>Divisiones de la Materia (Porcentajes)</h3>
+                        <form id="crear-division-form">
+                            <div class="form-group"><label>Nombre de la División</label><input type="text" id="division-nombre" placeholder="Ej: Tareas, Exámenes, Trabajo en Clase" class="aero-input" required></div>
+                            <div class="form-group"><label>Porcentaje (%)</label><input type="number" id="division-porcentaje" placeholder="Ej: 30" class="aero-input" required min="1" max="100"></div>
+                            <div class="form-group"><label>Descripción (Opcional)</label><textarea id="division-descripcion" class="aero-input" rows="2"></textarea></div>
+                            <button type="submit" class="aero-button"><i class="fas fa-plus"></i> Agregar División</button>
+                        </form>
+                        <div id="divisiones-lista-container" style="margin-top: 20px;"></div>
+                    </div>
+
+                    <!-- Sección para Evaluaciones (Scores) -->
+                    <div class="aero-card" id="evaluaciones-card" style="display: none;">
+                        <h3>Evaluaciones (Actividades)</h3>
+                        <form id="crear-evaluacion-form">
+                            <div class="form-group"><label>Seleccionar División</label><select id="evaluacion-division" class="aero-input" required><option value="">Primero crea una división</option></select></div>
+                            <div class="form-group"><label>Nombre de la Evaluación</label><input type="text" id="evaluacion-nombre" placeholder="Ej: Examen Unidad 1, Tarea 2" class="aero-input" required></div>
+                            <div class="form-group"><label>Descripción (Opcional)</label><textarea id="evaluacion-descripcion" class="aero-input" rows="2"></textarea></div>
+                            <div class="form-group"><label>Período</label><select id="evaluacion-periodo" class="aero-input" required><option value="">Cargando períodos...</option></select></div>
+                            <button type="submit" class="aero-button"><i class="fas fa-plus"></i> Agregar Evaluación</button>
+                        </form>
+                        <div id="evaluaciones-lista-container" style="margin-top: 20px;"></div>
+                    </div>
+                </section>
+
+                <!-- Sección Registrar Notas (student_scores) -->
+                <section id="profesor-registrar-notas-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-pencil-alt"></i> Registrar Notas</h2><p>Ingresa las calificaciones de los estudiantes en cada evaluación</p></div>
+                    <div class="aero-card">
+                        <div class="form-group"><label>Seleccionar Evaluación</label><select id="select-evaluacion-notas" class="aero-input" required><option value="">Primero crea evaluaciones en la sección anterior</option></select></div>
+                        <div id="tabla-notas-container" style="margin-top: 25px; overflow-x: auto;">
+                            <table class="notas-table">
+                                <thead><tr><th>Estudiante</th><th>Nota</th><th>Acción</th></tr></thead>
+                                <tbody id="tabla-notas-body"></tbody>
+                            </table>
+                        </div>
+                        <button id="guardar-notas-btn" class="aero-button" style="margin-top: 20px; display: none;">Guardar Calificaciones</button>
+                    </div>
+                </section>
+
+                <!-- Sección Asistencia -->
+                <section id="profesor-asistencia-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-calendar-check"></i> Planilla de Asistencia</h2><p>Registra la asistencia de los estudiantes</p></div>
+                    <div class="aero-card">
+                        <div class="form-group"><label>Seleccionar Materia (Grado)</label><select id="select-materia-asistencia" class="aero-input"><option value="">Cargando tus materias...</option></select></div>
+                        <div class="form-group"><label>Fecha</label><input type="date" id="asistencia-fecha" class="aero-input" value="" required></div>
+                        <div id="tabla-asistencia-container" style="margin-top: 25px; overflow-x: auto;">
+                            <table class="notas-table">
+                                <thead><tr><th>Estudiante</th><th>Estado</th></tr></thead>
+                                <tbody id="tabla-asistencia-body"></tbody>
+                            </table>
+                        </div>
+                        <button id="guardar-asistencia-btn" class="aero-button" style="margin-top: 20px; display: none;">Guardar Asistencia</button>
+                    </div>
+                </section>
+
+                 <!-- Sección Publicar Avisos -->
+                <section id="profesor-avisos-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-bullhorn"></i> Publicar Avisos</h2><p>Comunícate con tus estudiantes</p></div>
+                    <div class="aero-card">
+                        <form id="crear-aviso-form">
+                            <div class="form-group"><label>Materia (Grado)</label><select id="select-materia-aviso" class="aero-input" required><option value="">Selecciona una materia</option></select></div>
+                            <div class="form-group"><label>Título del aviso</label><input type="text" id="aviso-titulo" class="aero-input" required></div>
+                            <div class="form-group"><label>Contenido</label><textarea id="aviso-contenido" class="aero-input" rows="4" required></textarea></div>
+                            <div class="form-group"><label>Tipo de aviso</label><select id="aviso-tipo" class="aero-input"><option value="general">📢 General</option><option value="tarea">📝 Tarea</option><option value="examen">📋 Examen</option></select></div>
+                            <button type="submit" class="aero-button"><i class="fas fa-paper-plane"></i> Publicar Aviso</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Sección Consolidados -->
+                <section id="profesor-consolidados-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-table"></i> Consolidados de Notas</h2></div>
+                    <div class="aero-card">
+                        <div class="form-group"><label>Seleccionar Materia (Grado)</label><select id="select-materia-consolidado" class="aero-input"><option value="">Selecciona una materia</option></select></div>
+                        <div class="form-group"><label>Seleccionar Período</label><select id="select-periodo-consolidado" class="aero-input"><option value="">Selecciona un período</option></select></div>
+                        <button id="ver-consolidado-btn" class="aero-button">Ver Consolidado</button>
+                        <div id="consolidado-container" style="margin-top: 20px;"></div>
+                    </div>
+                </section>
+
+                 <!-- Sección Boletines -->
+                <section id="profesor-boletines-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-file-pdf"></i> Generar Boletines</h2></div>
+                    <div class="aero-card">
+                        <div class="form-group"><label>Seleccionar Curso (Grado)</label><select id="select-grado-boletin" class="aero-input"><option value="">Selecciona un grado</option></select></div>
+                        <div class="form-group"><label>Seleccionar Período</label><select id="select-periodo-boletin" class="aero-input"><option value="">Selecciona un período</option></select></div>
+                        <button id="generar-boletin-btn" class="aero-button">Generar Boletines Finales</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Panel de Estudiante -->
+            <div id="usuario-panel" class="panel" style="display: none;">
+                <!-- Sección Mis Cursos (Estudiante) -->
+                <section id="estudiante-mis-cursos-section" class="section active">
+                    <div class="section-header"><h2><i class="fas fa-backpack"></i> Mis Cursos (Grados)</h2></div>
+                    <div id="estudiante-cursos-container" class="cursos-grid"></div>
+                </section>
+
+                <!-- Sección Mis Materias (subject_tc) -->
+                <section id="estudiante-mis-materias-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-book"></i> Mis Materias</h2></div>
+                    <div id="estudiante-materias-container" class="materias-list"></div>
+                </section>
+
+                <!-- Sección Mis Calificaciones -->
+                <section id="estudiante-calificaciones-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-star"></i> Mis Calificaciones</h2></div>
+                    <div class="aero-card">
+                        <div class="form-group"><label>Seleccionar Materia</label><select id="select-materia-calificaciones" class="aero-input"><option value="">Selecciona una materia</option></select></div>
+                    </div>
+                    <div id="estudiante-calificaciones-detalle"></div>
+                </section>
+
+                <!-- Sección Avisos -->
+                <section id="estudiante-avisos-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-bell"></i> Avisos</h2></div>
+                    <div id="estudiante-avisos-container" class="avisos-list"></div>
+                </section>
+
+                <!-- Sección Mi Horario -->
+                <section id="estudiante-horario-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-clock"></i> Mi Horario</h2></div>
+                    <div id="estudiante-horario-container" class="aero-card"></div>
+                </section>
+
+                 <!-- Sección Mi Asistencia -->
+                <section id="estudiante-asistencia-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-calendar-check"></i> Mi Asistencia</h2></div>
+                    <div id="estudiante-asistencia-container" class="aero-card"></div>
+                </section>
+
+                <!-- Sección Mi Boletín -->
+                <section id="estudiante-boletin-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-file-alt"></i> Mi Boletín</h2></div>
+                    <div class="aero-card">
+                        <div class="form-group"><label>Seleccionar Período</label><select id="select-periodo-boletin-est" class="aero-input"><option value="">Selecciona un período</option></select></div>
+                        <div id="estudiante-boletin-container"></div>
+                    </div>
+                </section>
+
+                <!-- Sección Mi Progreso -->
+                <section id="estudiante-progreso-section" class="section">
+                    <div class="section-header"><h2><i class="fas fa-chart-line"></i> Mi Progreso</h2></div>
+                    <div id="estudiante-progreso-container" class="aero-card"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODALES (Añadir/Editar) -->
+
+    <!-- Modal para ver detalles de curso -->
+    <div id="curso-modal" class="modal">
+        <div class="modal-content aero-card">
+            <button class="close">&times;</button>
+            <div class="text-container">
+                <h3 id="modal-curso-titulo">Detalles</h3>
+            </div>
+            <div id="modal-curso-contenido"></div>
+        </div>
+    </div>
+
+    <!-- Modal para crear/editar usuario (Admin) -->
+    <div id="admin-create-modal" class="modal">
+        <div class="modal-content aero-card">
+            <button class="close">&times;</button>
+            <div class="text-container">
+                <h3>Crear/Editar Usuario</h3>
+            </div>
+            <form id="admin-user-form">
+                <input type="hidden" id="edit-user-id">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="user-nombre" class="aero-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Cédula</label>
+                    <input type="text" id="user-ci" class="aero-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="user-email" class="aero-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="text" id="user-phone" class="aero-input">
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" id="user-address" class="aero-input">
+                </div>
+                <div class="form-group">
+                    <label>Fecha Nacimiento</label>
+                    <input type="date" id="user-birthday" class="aero-input">
+                </div>
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="user-rol" class="aero-input">
+                        <option value="admin">Admin</option>
+                        <option value="profesor">Profesor</option>
+                        <option value="estudiante">Estudiante</option>
+                    </select>
+                </div>
+                <!-- Campos específicos para Profesor -->
+                <div id="profesor-fields" style="display: none;">
+                    <div class="form-group">
+                        <label>Título/Grado</label>
+                        <input type="text" id="user-degree" class="aero-input" placeholder="Ej: Licenciado en Matemáticas">
+                    </div>
+                </div>
+                <!-- Campos específicos para Estudiante -->
+                <div id="estudiante-fields" style="display: none;">
+                    <div class="form-group">
+                        <label>Grado Actual</label>
+                        <select id="user-grade" class="aero-input">
+                            <option value="">Seleccionar Grado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña (dejar en blanco para no cambiar)</label>
+                    <input type="password" id="user-password" class="aero-input" placeholder="Nueva contraseña">
+                </div>
+                <button type="submit" class="aero-button">Guardar Usuario</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para asignar Materias a Profesor (subject_tc) - NUEVO -->
+    <div id="assign-subject-modal" class="modal">
+        <div class="modal-content aero-card">
+            <button class="close">&times;</button>
+            <div class="text-container">
+                <h3>Asignar Materia a Grado</h3>
+            </div>
+            <form id="assign-subject-form">
+                <div class="form-group">
+                    <label>Seleccionar Grado</label>
+                    <select id="assign-grade" class="aero-input" required>
+                        <option value="">Cargando grados...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Seleccionar Materia Base</label>
+                    <select id="assign-subject" class="aero-input" required>
+                        <option value="">Cargando materias...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Seleccionar Profesor</label>
+                    <select id="assign-profesor" class="aero-input" required>
+                        <option value="">Cargando profesores...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Aula/Salón (Opcional)</label>
+                    <input type="text" id="assign-classroom" class="aero-input" placeholder="Ej: Laboratorio 101">
+                </div>
+                <button type="submit" class="aero-button">Asignar Materia</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sistema de Popups -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-container aero-card">
+            <div class="popup-header">
+                <i id="popup-icon" class="fas fa-exclamation-circle"></i>
+                <h3 id="popup-title">Título</h3>
+            </div>
+            <div class="popup-body">
+                <p id="popup-message">Mensaje</p>
+            </div>
+            <div class="popup-footer">
+                <button id="popup-ok" class="aero-button">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    
+    <!-- Script de la aplicación (NUEVO) -->
+    <script src="app.js"></script>
+</body>
+</html>
